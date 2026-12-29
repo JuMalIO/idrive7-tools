@@ -1,0 +1,39 @@
+{
+  "id": "mgu-hmi-templates",
+  "version": "1.5.0",
+  "title": "HMI templates",
+  "description": "Makes the page templates apps ask for in their package (a stock HMI list page with the renderer's surface behind it, under a page name the HMI knows but doesn't define), from this unit's own HMI files; reads the installed apps from the OAP platform's folders and builds before the HMI starts (behind a boot guard: left out after two HMI starts that were not healthy). The App manager's helper may also rebuild it as soon as an install changes what is asked for",
+  "author": "JuMalIO",
+  "mguNeeds": ["renderer"],
+  "onChange": "js/on-change.js",
+  "actions": [
+    {
+      "id": "rebuild-templates",
+      "title": "Rebuild HMI templates",
+      "icon": "restart",
+      "script": "js/rebuild-action.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "js",
+      "from": "dist/mgu-hmi-templates/js",
+      "mode": "0644"
+    },
+    {
+      "path": "mount.sh",
+      "from": "tools/mgu-hmi-templates/files/mount.sh",
+      "mode": "0755"
+    }
+  ],
+  "units": ["mgu-hmi-templates.service", "mgu-hmi-templates-check.service"],
+  "dropins": [
+    {
+      "unit": "hmi.service",
+      "name": "zz-mgu-hmi-templates.conf"
+    }
+  ],
+  "enable": [],
+  "unitsFrom": "tools/mgu-hmi-templates/units",
+  "dropinsFrom": "tools/mgu-hmi-templates/dropins/hmi.service.d"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mgu-hmi-fonts",
+  "version": "1.0.2",
+  "title": "HMI fonts",
+  "description": "Gives apps the HMI's own fonts as glyph atlases at the size they ask for, drawn from this unit's files (its firmware), so no app ships BMW's font: apps can't read the HMI's files themselves and the font file never goes to an app; it runs as nobody with only their group, started at an app's request and ended when idle",
+  "author": "JuMalIO",
+  "files": [
+    {
+      "path": "js",
+      "from": "dist/mgu-hmi-fonts/js",
+      "mode": "0644"
+    },
+    {
+      "path": "js/one-request-server.js",
+      "from": "dist/shared/js/one-request-server.js",
+      "mode": "0644"
+    }
+  ],
+  "units": ["mgu-hmi-fonts.socket", "mgu-hmi-fonts.service"],
+  "unitsFrom": "tools/mgu-hmi-fonts/units",
+  "dropins": [],
+  "enable": [
+    {
+      "unit": "mgu-hmi-fonts.socket",
+      "target": "sockets.target"
+    }
+  ]
+}

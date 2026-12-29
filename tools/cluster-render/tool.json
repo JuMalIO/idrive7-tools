@@ -1,0 +1,9 @@
+{
+  "id": "cluster-render",
+  "version": "0.6.9",
+  "title": "Cluster renderer",
+  "description": "robertnisipeanu's cluster renderer, its published package (idrive-apps): apps' layers on the instrument cluster (map 1088 x 480, panel 1920 x 720) and the HUD (800 x 480), sharing the display slots; socket-started, so it runs only while an app draws",
+  "author": "robertnisipeanu",
+  "download": "https://github.com/robertnisipeanu/idrive-apps/releases/download/cluster-render%400.6.9/cluster-render%400.6.9.tgz",
+  "sha256": "68e537c06ad0c6a8cc86e0cb21d364f6f1705715538e2dcc75dcf8bc54eaff7d"
+}

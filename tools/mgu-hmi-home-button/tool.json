@@ -1,0 +1,25 @@
+{
+  "id": "mgu-hmi-home-button",
+  "version": "1.2.0",
+  "title": "HMI home button",
+  "description": "Takes the long shadow of the HMI's home button out of the header, so it no longer darkens an app's picture after a BACK, and lets an app take the home button's short tab and its shadow out while it draws over that corner (a library in the HMI that removes meshes from the header's render group; an app asks over the socket /run/mgu-home-tab/tab.sock; nothing on disk is changed; loaded behind the controller gate's boot guard, so two failed HMI starts leave it out)",
+  "hmiPreload": "home-button.so",
+  "author": "JuMalIO",
+  "mguNeeds": ["hmi-preload"],
+  "files": [
+    {
+      "path": "home-button.so",
+      "from": "dist/mgu-hmi-home-button/home-button.so",
+      "mode": "0755"
+    }
+  ],
+  "units": [],
+  "enable": [],
+  "dropins": [
+    {
+      "unit": "hmi.service",
+      "name": "zz-mgu-hmi-home-button.conf"
+    }
+  ],
+  "dropinsFrom": "tools/mgu-hmi-home-button/dropins/hmi.service.d"
+}

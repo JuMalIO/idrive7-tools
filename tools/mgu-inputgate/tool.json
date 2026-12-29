@@ -1,0 +1,31 @@
+{
+  "id": "mgu-inputgate",
+  "version": "1.5.0",
+  "title": "Controller gate",
+  "description": "Lets a full-screen app have the iDrive controller: loads the kit's mgu-inputgate.so 1.3.1 into the HMI behind a self-contained boot guard (it composes the HMI's LD_PRELOAD from the installed tools, and a normal shutdown with the HMI running the gate counts as a healthy start); holds only the parts of the controller an app names, follows the knob's re-centre",
+  "author": "cauliflowermossgrape, JuMalIO",
+  "mguProvides": "hmi-preload",
+  "hmiPreload": "mgu-inputgate.so",
+  "files": [
+    {
+      "path": "mgu-inputgate.so",
+      "from": "tools/mgu-inputgate/prebuilt/mgu-inputgate.so",
+      "mode": "0755"
+    },
+    {
+      "path": "inputgate-guard.sh",
+      "from": "tools/mgu-inputgate/files/inputgate-guard.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "LICENSE.mgu-renderd",
+      "from": "tools/mgu-inputgate/prebuilt/LICENSE.mgu-renderd",
+      "mode": "0644"
+    }
+  ],
+  "units": ["mgu-inputgate-guard.service", "mgu-inputgate-check.service"],
+  "unitsFrom": "tools/mgu-inputgate/units",
+  "dropins": [{ "unit": "hmi.service", "name": "zz-mgu-inputgate.conf" }],
+  "dropinsFrom": "tools/mgu-inputgate/dropins/hmi.service.d",
+  "enable": []
+}

@@ -1,0 +1,23 @@
+{
+  // every repo's TypeScript (idrive7-app-manager, idrive7-tools, idrive7-apps, idrive7-hmi extend it by path): the head unit's Node 8.16
+  // (ES2017) and every strict check; what runs on the PC (build-tools/, the App manager's tools/) raises the target
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["ES2017"],
+    "module": "CommonJS",
+    "types": ["node"],
+    "composite": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "forceConsistentCasingInFileNames": true
+  }
+}

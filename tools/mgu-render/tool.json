@@ -1,0 +1,21 @@
+{
+  "id": "mgu-render",
+  "version": "0.8.9",
+  "title": "Renderer",
+  "description": "mgu-store's GPU renderer, its published package (0.8.9: keep the current gradient on an empty update and release failed input pipes; 0.8.7: recover interrupted display connections and frame reads, release unused video buffers; 0.8.6: reject frame-dimension changes in replay; 0.8.5: iDrive 7 layer apps hide for a camera or video surface only while it has a picture; 0.8.4: BMW's Notifications page is black over the noback layouts, the pages are OverlayBasic; 0.8.3: with several app folders of one display ID it follows the registered install; 0.8.1: apps and touch fit smaller iDrive 7 displays; 0.8.0: the wide-noback-tall layout, the full-screen page from y 76, LT_State_A4A_WeatherOverviewPlayer; 0.7.0: in-page apps can have the whole width under the HMI's title bar, the wide and wide-noback layouts; 0.6.34: the controller gate on iDrive 8; 0.6.33: up to 64 apps connected, cached layers share 128 MiB and idle layer apps give up their buffers after 10 s, atlases are shared only when their pixels match; 0.6.32: the app on screen always gets room in the shared pools (glyph atlases, ramps, images); apps freed keep their last frame and connect again when shown; 0.6.31: the foreground gate is a native program on vsomeip 2 and 3, about 12 MB instead of the Node gate's 77 MB; 0.6.30: decodes PNG pictures and compressed glyph atlases for apps that send them so; 0.6.27: less memory and idle CPU; 0.6.26: a frame equal to the one on screen is not drawn again; 0.6.25: iDrive 7's touch area is the whole screen; 0.6.22 brought the controller gate's parts: X_GRAB holds only the parts of the controller an app names, where the gate reads them)",
+  "author": "robertnisipeanu",
+  "retires": {
+    "systemd": [
+      "mgu-renderd.service",
+      "oapcontroller.service.wants/mgu-renderd.service",
+      "mgu-renderd-hmi.service",
+      "hmi.service.wants/mgu-renderd-hmi.service",
+      "display-bridge.socket.d/mgu-renderd.conf",
+      "display-bridge.service.d/mgu-renderd.conf",
+      "display-bridge-hmi.service.d/mgu-renderd.conf"
+    ],
+    "folders": ["/var/opt/mgu-renderd"]
+  },
+  "download": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-render%400.8.9/mgu-render%400.8.9.tgz",
+  "sha256": "83ff5d1b979bb4e02a51acf431b45fa84dfd6233ab6285c8a5bfa3f4e9e78d80"
+}

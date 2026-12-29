@@ -1,0 +1,16 @@
+# mgu-inputgate: the HMI came up healthy with the controller gate, the guard's count goes back to 0
+[Unit]
+Description=mgu controller gate check
+After=hmi.service
+# after /var/opt, without needing it: a slow mount (the emulator) must not fail the unit; the script does nothing
+# without its files
+Wants=var-opt.mount
+After=var-opt.mount
+
+[Service]
+# runs on after the check (never exits): a service that stops makes the head unit reboot
+Type=simple
+# without its script (no /var/opt) it waits for ever as well
+ExecStart=/bin/sh -c '[ -f /var/opt/mgu-inputgate/current/inputgate-guard.sh ] && exec /bin/sh /var/opt/mgu-inputgate/current/inputgate-guard.sh check; while :; do sleep 86400; done'
+# a normal shutdown stops it before the HMI (After=hmi.service): a start that ends while that HMI runs the gate is healthy
+ExecStop=-/bin/sh /var/opt/mgu-inputgate/current/inputgate-guard.sh stop

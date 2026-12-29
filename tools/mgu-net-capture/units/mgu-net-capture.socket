@@ -1,0 +1,13 @@
+[Unit]
+Description=mgu-net-capture: the Ethernet recorder's commands for apps (socket)
+
+[Socket]
+# an app's first command starts mgu-net-capture.service; every app has the group tm_oap_app, nothing else may connect
+ListenStream=/run/mgu-net-capture/control.sock
+DirectoryMode=0755
+SocketMode=0660
+SocketGroup=tm_oap_app
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

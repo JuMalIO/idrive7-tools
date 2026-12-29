@@ -1,0 +1,13 @@
+# mgu-hmi-templates: the HMI came up healthy with the pages of our apps, the guard's count goes back to 0
+[Unit]
+Description=mgu HMI pages of our apps: check
+After=hmi.service
+Wants=var-opt.mount
+After=var-opt.mount
+
+[Service]
+# runs on after the check (never exits): a service that stops makes the head unit reboot
+Type=simple
+ExecStart=/bin/sh -c '[ -f /var/opt/mgu-hmi-templates/current/mount.sh ] && exec /bin/sh /var/opt/mgu-hmi-templates/current/mount.sh check; while :; do sleep 86400; done'
+# a normal shutdown stops it before the HMI (After=hmi.service)
+ExecStop=-/bin/sh /var/opt/mgu-hmi-templates/current/mount.sh stop

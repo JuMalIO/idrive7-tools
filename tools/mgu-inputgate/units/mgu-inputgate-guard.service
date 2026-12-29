@@ -1,0 +1,19 @@
+# mgu-inputgate: decides at boot whether the HMI loads the controller gate (installed by mgu-store's PC installer)
+[Unit]
+Description=mgu controller gate boot guard
+DefaultDependencies=no
+# after /var/opt, without needing it: a slow mount (the emulator) must not fail the unit; the script does nothing
+# without its files
+Wants=var-opt.mount
+After=var-opt.mount
+# (the emulator mounts /var/opt minutes late, after var-opt.mount failed: there a VM-only drop-in makes the guard wait
+# for its script, mgu-emulator-kit/vmshare/vm-store.sh; the car mounts it at once)
+Before=hmi.service
+
+[Service]
+Type=oneshot
+# stays "active" after it ran: a service that stops makes the head unit's lifecycle reboot the unit
+RemainAfterExit=yes
+TimeoutStartSec=10
+# "-": without /var/opt (no script) the HMI starts without the gate, the unit stays fine
+ExecStart=-/bin/sh /var/opt/mgu-inputgate/current/inputgate-guard.sh boot

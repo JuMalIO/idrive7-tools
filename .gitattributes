@@ -1,0 +1,5 @@
+# Unix line endings in the working tree on every OS: the scripts run on the head unit
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.mgu binary

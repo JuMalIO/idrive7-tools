@@ -1,0 +1,12 @@
+{
+  // everything, in order: tsc -b (the local build tools, shared code, then the tools with code of their own)
+  "files": [],
+  "references": [
+    { "path": "build-tools" },
+    // code several tools share, then the tools with code of their own
+    { "path": "shared" },
+    { "path": "tools/mgu-hmi-fonts" },
+    { "path": "tools/mgu-hmi-pictures" },
+    { "path": "tools/mgu-hmi-templates" }
+  ]
+}

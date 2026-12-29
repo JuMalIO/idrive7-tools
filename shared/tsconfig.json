@@ -1,0 +1,12 @@
+{
+  // code several tools' services share; each tool's tool.json takes the built files into its own package ("files"), so a
+  // tool never needs another one on the unit. A tool imports it as if it lay in its own src/ (its tsconfig's rootDirs)
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "../dist/shared/js",
+    "declarationDir": "../dist/shared/types",
+    "tsBuildInfoFile": "../dist/shared/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"]
+}

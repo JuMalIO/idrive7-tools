@@ -1,0 +1,16 @@
+[Unit]
+Description=mgu-net-capture: records the unit's Ethernet frames into pcap files in RAM on an app's command (read only)
+Requires=mgu-net-capture.socket
+After=mgu-net-capture.socket
+
+[Service]
+# root: a raw packet socket needs it, and the car mounts USB sticks read-only (the copy to a stick remounts it for the
+# copy, as the App manager's log export does). Only receives frames; no frame is sent. Started by the socket at an app's
+# command, it ends after a minute without work (netcap's -L); a running log keeps it working.
+# Options (interface, number and size of files, snapshot): NETCAP_ARGS in /var/opt/mgu-net-capture/capture.env.
+EnvironmentFile=-/var/opt/mgu-net-capture/capture.env
+ExecStartPre=-/var/opt/mgu-net-capture/current/netcap -R
+ExecStart=/var/opt/mgu-net-capture/current/netcap -L $NETCAP_ARGS
+ExecStopPost=-/var/opt/mgu-net-capture/current/netcap -R
+Nice=10
+Restart=no

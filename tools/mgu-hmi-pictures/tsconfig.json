@@ -1,0 +1,15 @@
+{
+  // the tool's service runs on the head unit as nobody, under its Node 8.16 (ES2017), with Node's own modules only;
+  // built with the repo (../../tsconfig.json references it) into dist/mgu-hmi-pictures/
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    // shared/ as if it lay in src/: its built file goes into the package beside these (tool.json)
+    "rootDirs": ["src", "../../shared/src"],
+    "outDir": "../../dist/mgu-hmi-pictures/js",
+    "declarationDir": "../../dist/mgu-hmi-pictures/types",
+    "tsBuildInfoFile": "../../dist/mgu-hmi-pictures/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [{ "path": "../../shared" }]
+}

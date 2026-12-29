@@ -1,0 +1,23 @@
+{
+  "id": "mgu-net-capture",
+  "version": "1.2.1",
+  "title": "Network capture",
+  "description": "Records the Ethernet frames of the head unit's network (socnet0 with its VLANs, tags kept) into pcap files for Wireshark, to see what the unit and the car's control units send each other: into RAM (a ring) and copied to a USB stick at the end, or straight onto the stick for a drive (log: flushed every second, ends at stop or shutdown). An app commands it over a socket; read only on the network, nothing is sent; started at an app's command, ended when idle (also usable from a shell: netcap)",
+  "author": "JuMalIO",
+  "files": [
+    {
+      "path": "netcap",
+      "from": "dist/mgu-net-capture/netcap",
+      "mode": "0755"
+    }
+  ],
+  "units": ["mgu-net-capture.socket", "mgu-net-capture.service"],
+  "unitsFrom": "tools/mgu-net-capture/units",
+  "dropins": [],
+  "enable": [
+    {
+      "unit": "mgu-net-capture.socket",
+      "target": "sockets.target"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=mgu-hmi-pictures: the HMI's own pictures for apps (by GID)
+Requires=mgu-hmi-pictures.socket
+After=mgu-hmi-pictures.socket
+
+[Service]
+# nobody, with the group of the HMI's data (/mnt/dataro/dataro1 is 0770 sps_8000:mgu_dataro): it reads the HMI's
+# pictures and nothing else. Started at an app's request, it ends after 30 s without one (the recovery manager's list
+# has it: the helper's restart-lists.ts), so it costs nothing while no app asks.
+User=nobody
+Group=nogroup
+SupplementaryGroups=mgu_dataro
+ExecStart=/usr/bin/node /var/opt/mgu-hmi-pictures/current/js/server.js

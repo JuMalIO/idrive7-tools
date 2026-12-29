@@ -1,0 +1,8 @@
+# build output (npm run build, npm run package)
+dist/
+node_modules/
+*.tsbuildinfo
+# the tools shipped but not built here (the renderers): downloaded once, sha256 checked
+downloads/
+*.pem
+*.key

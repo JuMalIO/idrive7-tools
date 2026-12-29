@@ -1,0 +1,31 @@
+{
+  "name": "idrive7-tools",
+  "version": "1.0.0",
+  "description": "The tools the App manager installs on the head unit (the renderers, the controller gate, the HMI's libraries, pictures, fonts and page templates), built into tool packages for a USB stick",
+  "private": true,
+  "license": "MIT",
+  "author": "JuMalIO",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test": "npm run build && node --test test/*.test.js",
+    "package": "npm run clean && npm run build && sh tools/mgu-hmi-home-button/native/build.sh dist/mgu-hmi-home-button/home-button.so && sh tools/mgu-net-capture/native/build.sh dist/mgu-net-capture/netcap && node dist/build-tools/make-tool-packages.js dist/packages tools/*/tool.json",
+    "stick": "npm run package && node dist/build-tools/make-stick.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/node": "^26.6.5",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-es-x": "^10.1.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.72.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  // the tool runs on the head unit as nobody (the helper starts it), under its Node 8.16 (ES2017), with Node's own modules only;
+  // built with the repo (../../tsconfig.json references it) into dist/mgu-hmi-templates/
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "../../dist/mgu-hmi-templates/js",
+    "declarationDir": "../../dist/mgu-hmi-templates/types",
+    "tsBuildInfoFile": "../../dist/mgu-hmi-templates/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"]
+}

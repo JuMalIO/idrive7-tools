@@ -1,0 +1,21 @@
+# mgu-hmi-templates: mounts the page templates our apps ask for into the HMI's widgets before the HMI starts
+[Unit]
+Description=mgu HMI pages of our apps
+DefaultDependencies=no
+# after /var/opt, without needing it: a slow mount (the emulator) must not fail the unit; the script does nothing
+# without its files
+Wants=var-opt.mount
+After=var-opt.mount
+# after mgu-render's own mount: its widgets are copied with ours
+After=mgu-render-hmi.service
+Before=hmi.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+# stays "active" after it ran: a service that stops makes the head unit's lifecycle reboot the unit
+RemainAfterExit=yes
+TimeoutStartSec=90
+# "-": whatever fails, the HMI starts with the stock widgets and the unit stays fine
+ExecStart=-/bin/sh /var/opt/mgu-hmi-templates/current/mount.sh boot
