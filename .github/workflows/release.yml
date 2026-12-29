@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,20 +20,94 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npm run package
+
+  build-tool:
+    name: Build ${{ matrix.tool }}
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tool:
+          - cluster-render
+          - mgu-hmi-fonts
+          - mgu-hmi-home-button
+          - mgu-hmi-pictures
+          - mgu-hmi-templates
+          - mgu-inputgate
+          - mgu-net-capture
+          - mgu-render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build the tool's TypeScript
+        run: |
+          npm run build -- build-tools
+          if [ -f "tools/${{ matrix.tool }}/tsconfig.json" ]; then
+            npm run build -- "tools/${{ matrix.tool }}"
+          fi
+      - name: Build mgu-hmi-home-button's native library
+        if: matrix.tool == 'mgu-hmi-home-button'
+        run: sh tools/mgu-hmi-home-button/native/build.sh dist/mgu-hmi-home-button/home-button.so
+      - name: Build mgu-net-capture's native binary
+        if: matrix.tool == 'mgu-net-capture'
+        run: sh tools/mgu-net-capture/native/build.sh dist/mgu-net-capture/netcap
+      - name: Make the tool package
+        run: node dist/build-tools/make-tool-packages.js dist/packages "tools/${{ matrix.tool }}/tool.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tool-${{ matrix.tool }}
+          path: dist/packages/*.tgz
+          if-no-files-found: error
+      - name: Publish the tool release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          spec="tools/${{ matrix.tool }}/tool.json"
+          id=$(jq -r .id "$spec")
+          version=$(jq -r .version "$spec")
+          title=$(jq -r .title "$spec")
+          description=$(jq -r .description "$spec")
+          tag="$id@$version"
+          package="dist/packages/$id@$version.tgz"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "$package" --target "$GITHUB_SHA" --title "$title $version" --notes "$description"
+          else
+            gh release upload "$tag" "$package" --clobber
+          fi
+
+  release:
+    needs: build-tool
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- build-tools
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tool-*
+          path: dist/packages
+          merge-multiple: true
       - name: Make the App manager release folder
         run: |
-          rm -rf dist/release
           mkdir -p dist/release
           node dist/build-tools/make-stick.js dist/release
           tar -czf "dist/idrive7-tools-${GITHUB_REF_NAME:-manual}.tgz" -C dist/release mgu-apps
       - uses: actions/upload-artifact@v4
         with:
           name: idrive7-tools-${{ github.ref_name || 'manual' }}
-          path: |
-            dist/packages/*.tgz
-            dist/idrive7-tools-*.tgz
-      - name: Publish GitHub Release
+          path: dist/idrive7-tools-*.tgz
+          if-no-files-found: error
+      - name: Publish the combined release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,4 +115,4 @@ jobs:
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
           fi
-          gh release upload "$GITHUB_REF_NAME" dist/packages/*.tgz dist/idrive7-tools-*.tgz --clobber
+          gh release upload "$GITHUB_REF_NAME" dist/idrive7-tools-*.tgz --clobber

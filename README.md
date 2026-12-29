@@ -77,9 +77,10 @@ documented at the top of its server source.
 
 ## Releases
 
-Pushing a tag such as `v1.0.0` runs the checks, builds every package, creates the `mgu-apps/` folder with its
-`catalog.json`, uploads the packages and the combined archive, and publishes them on the GitHub Release. The
-workflow is `.github/workflows/release.yml`; without a tag it can be run manually for build artifacts.
+Pushing a tag such as `v1.0.0` runs the checks, builds each tool in its own job, and publishes each tool as its own
+GitHub Release `<id>@<version>` with just its `.tgz`; the tag's release gets the combined `mgu-apps/` archive, with
+its `catalog.json`. The workflow is `.github/workflows/release.yml`; without a tag it can be run manually for build
+artifacts.
 
 ## Tests
 
