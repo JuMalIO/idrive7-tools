@@ -1,0 +1,9 @@
+GLIBC_2.2.5 {
+    global:
+        pthread_create;
+        pthread_detach;
+        pthread_mutex_lock;
+        pthread_self;
+    local:
+        *;
+};
